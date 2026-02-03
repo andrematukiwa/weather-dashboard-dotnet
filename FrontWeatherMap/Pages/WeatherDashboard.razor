@@ -30,10 +30,6 @@
                 <MudSelectItem T="string" Value="@c">@c</MudSelectItem>
             }
         </MudSelect>
-
-        <div class="text-muted mt-2">
-            State: <b>@(cidadeSelecionada ?? "")</b>
-        </div>
     </div>
 
     <div class="col-12 col-md-4 col-lg-3 d-flex align-items-end">
@@ -96,13 +92,6 @@ else if (dashboardAtual != null)
         Pontos carregados: @pontosGrafico.Count
     </div>
 
-    <h4 class="mt-3">Gráficos</h4>
-
-    <div class="text-muted mb-2">
-        Cidades no histórico: @cidadesNoHistorico.Count |
-        Pontos carregados: @pontosGrafico.Count
-    </div>
-
     @if (pontosGrafico.Count == 0 || cidadesNoHistorico.Count == 0)
     {
         <div class="alert alert-warning">Ainda não há pontos suficientes para desenhar o gráfico.</div>
@@ -114,37 +103,27 @@ else if (dashboardAtual != null)
                 <div class="card p-3">
                     <div class="fw-bold mb-2">Temperatura (°C)</div>
                     <RadzenChart TItem="PontoGrafico" Style="height:320px;">
-    @foreach (var cidade in cidadesNoHistorico.OrderBy(x => x))
-    {
-        var serie = pontosGrafico
-            .Where(p => p.Cidade.Equals(cidade, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(p => p.Data)
-            .ToList();
+                        @foreach (var cidade in cidadesNoHistorico.OrderBy(x => x))
+                        {
+                            var serie = pontosGrafico
+                            .Where(p => p.Cidade.Equals(cidade, StringComparison.OrdinalIgnoreCase))
+                            .OrderBy(p => p.Data)
+                            .ToList();
 
-        if (serie.Count == 0) continue;
+                            if (serie.Count == 0) continue;
 
-        if (serie.Count == 1)
-        {
-            <RadzenScatterSeries TItem="PontoGrafico"
-                                 Data="@serie"
-                                 CategoryProperty="X"
-                                 ValueProperty="@nameof(PontoGrafico.Temperatura)"
-                                 Title="@cidade" />
-        }
-        else
-        {
-            <RadzenLineSeries TItem="PontoGrafico"
-                              Data="@serie"
-                              CategoryProperty="X"
-                              ValueProperty="@nameof(PontoGrafico.Temperatura)"
-                              Smooth="false"
-                              Title="@cidade" />
-        }
-    }
+                            <RadzenLineSeries TItem="PontoGrafico"
+                                              Data="@serie"
+                                              CategoryProperty="LabelData"
+                                              ValueProperty="@nameof(PontoGrafico.Temperatura)"
+                                              Smooth="false"
+                                              Title="@cidade" />
 
-    <RadzenCategoryAxis />  
-    <RadzenValueAxis />
-</RadzenChart>
+                        }
+
+                        <RadzenCategoryAxis />
+                        <RadzenValueAxis />
+                    </RadzenChart>
 
                 </div>
             </div>
@@ -153,37 +132,27 @@ else if (dashboardAtual != null)
                 <div class="card p-3">
                     <div class="fw-bold mb-2">Umidade (%)</div>
                     <RadzenChart TItem="PontoGrafico" Style="height:320px;">
-    @foreach (var cidade in cidadesNoHistorico.OrderBy(x => x))
-    {
-        var serie = pontosGrafico
-            .Where(p => p.Cidade.Equals(cidade, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(p => p.Data)
-            .ToList();
+                        @foreach (var cidade in cidadesNoHistorico.OrderBy(x => x))
+                        {
+                            var serie = pontosGrafico
+                            .Where(p => p.Cidade.Equals(cidade, StringComparison.OrdinalIgnoreCase))
+                            .OrderBy(p => p.Data)
+                            .ToList();
 
-        if (serie.Count == 0) continue;
+                            if (serie.Count == 0) continue;
 
-        if (serie.Count == 1)
-        {
-            <RadzenScatterSeries TItem="PontoGrafico"
-                                 Data="@serie"
-                                 CategoryProperty="X"
-                                 ValueProperty="@nameof(PontoGrafico.Temperatura)"
-                                 Title="@cidade" />
-        }
-        else
-        {
-            <RadzenLineSeries TItem="PontoGrafico"
-                              Data="@serie"
-                              CategoryProperty="X"
-                              ValueProperty="@nameof(PontoGrafico.Temperatura)"
-                              Smooth="false"
-                              Title="@cidade" />
-        }
-    }
+                            <RadzenLineSeries TItem="PontoGrafico"
+                                              Data="@serie"
+                                              CategoryProperty="LabelData"
+                                              ValueProperty="@nameof(PontoGrafico.Umidade)"
+                                              Smooth="false"
+                                              Title="@cidade" />
 
-    <RadzenCategoryAxis />  @* pode remover se quiser *@
-    <RadzenValueAxis />
-</RadzenChart>
+                        }
+
+                        <RadzenCategoryAxis />
+                        <RadzenValueAxis />
+                    </RadzenChart>
 
                 </div>
             </div>
@@ -210,7 +179,7 @@ else if (dashboardAtual != null)
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in historicoLeituras.OrderByDescending(x => x.DataConsulta).Take(200))
+                    @foreach (var item in historicoLeituras.Where(x => x.Cidade == cidadeSelecionada).OrderByDescending(x => x.DataConsulta).Take(200))
                     {
                         <tr>
                             <td>@item.Cidade</td>
@@ -260,17 +229,17 @@ else if (dashboardAtual != null)
 
     private bool _primeiraAtualizacaoFeita = false;
 
-private class PontoGrafico
-{
-    public string Cidade { get; set; } = "";
-    public DateTime Data { get; set; }
-    public double Temperatura { get; set; }
-    public double Umidade { get; set; }
+    private class PontoGrafico
+    {
+        public string Cidade { get; set; } = "";
+        public DateTime Data { get; set; }
+        public double Temperatura { get; set; }
+        public double Umidade { get; set; }
 
-    public double X => new DateTimeOffset(Data).ToUnixTimeSeconds();
+        public double X => new DateTimeOffset(Data).ToUnixTimeSeconds();
 
-    public string LabelData => Data.ToString("dd/MM HH:mm");
-}
+        public string LabelData => Data.ToString("dd/MM HH:mm");
+    }
 
 
 

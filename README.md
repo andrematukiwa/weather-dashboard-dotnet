@@ -16,13 +16,13 @@ O sistema é composto por:
 - Consulta de dados climáticos em tempo real
 - Atualização automática dos dados a cada **15 minutos**
 - Persistência de **todas as consultas** no banco em memória
-- Filtro de histórico por **data inicial e final**
 - Dashboard com:
   - Temperatura média, máxima e mínima do dia
   - Umidade média
   - Gráfico de temperatura por cidade
   - Gráfico de umidade por cidade
   - Histórico combinado das leituras
+  - Dashboard funciona apenas quando possui 2 ou mais dados
 - Interface responsiva (desktop, tablet e mobile)
 
 ---
@@ -73,4 +73,16 @@ O sistema é composto por:
 ##  Arquitetura da Aplicação
 
 [Diagrama da Arquitetura](docs/architecture-diagram.png)
+
+/BackWeatherMap → Backend (.NET Web API)
+/FrontWeatherMap → Frontend (Blazor Server)
+/docs → Documentação e diagramas
+
+## Atualização automática dos dados
+
+- O backend executa uma coleta automática a cada **15 minutos**
+- Todas as capitais configuradas são consultadas nesse intervalo
+- Cada consulta é persistida no banco em memória
+- O frontend pode atualizar os dados automaticamente ou via ação do usuário
+
 

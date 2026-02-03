@@ -70,12 +70,6 @@ namespace BackWeatherMap.Business
                     query = query.Where(x => x.Cidade == city);
                 }
 
-                if (filter.DataInicial.HasValue)
-                    query = query.Where(x => x.DataConsulta >= filter.DataInicial.Value);
-
-                if (filter.DataFinal.HasValue)
-                    query = query.Where(x => x.DataConsulta <= filter.DataFinal.Value);
-
                 var data = query
                     .OrderBy(x => x.DataConsulta)
                     .Select(x => new WeatherVO
