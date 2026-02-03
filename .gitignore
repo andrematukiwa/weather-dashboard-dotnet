@@ -1,15 +1,15 @@
 # Visual Studio
 .vs/
-*.user
-*.suo
-
-# Build
 bin/
 obj/
+
+# Rider / VSCode
+.idea/
+.vscode/
 
 # Logs
 *.log
 
-# OS
-Thumbs.db
-.DS_Store
+# User files
+*.user
+*.suo
