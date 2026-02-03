@@ -1,0 +1,18 @@
+﻿@page "/testclick"
+
+<h1>Teste</h1>
+
+<p>Cliques: @count</p>
+
+<button type="button" class="btn btn-primary" @onclick="Click">
+    Clicar
+</button>
+
+@code {
+    private int count;
+
+    private void Click()
+    {
+        count++;
+    }
+}

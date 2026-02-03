@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrontWeatherMap", "FrontWeatherMap.csproj", "{34AF8442-2EEF-4DB5-9C6E-58542B6FA83D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{34AF8442-2EEF-4DB5-9C6E-58542B6FA83D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34AF8442-2EEF-4DB5-9C6E-58542B6FA83D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34AF8442-2EEF-4DB5-9C6E-58542B6FA83D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34AF8442-2EEF-4DB5-9C6E-58542B6FA83D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {72B39BD5-9EB8-4012-847C-61391ECC0759}
+	EndGlobalSection
+EndGlobal
